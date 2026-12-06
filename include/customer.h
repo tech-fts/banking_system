@@ -9,5 +9,5 @@ typedef struct {
     char address[400];
 } Customer;
 
-void create_customer(Customer *customers, int *count);
+void create_customer(Customer *customers, int *capacity, int *count);
 #endif // customer

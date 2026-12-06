@@ -2,18 +2,10 @@
 #include <string.h>
 #include "./include/customer.h"
 #include "./include/account.h"
+#include "./lib/memory_utils.h"
 
-void* memory_allocate(int initial_capacity, size_t element_size){
-    void *ptr = malloc(initial_capacity * element_size);
-    if(ptr == NULL){
-        perror("Memory allocation failed");
-        exit(EXIT_FAILURE);
-    }
-    return ptr;
-}
-
-void register_and_createAccount(){
-
+void register_and_createAccount(Account *account, Customer *customer, int *count){
+// can we check null for list pointer?
 }
 
 int main(){
@@ -33,12 +25,15 @@ int main(){
 
     switch(mainOPT){
         case 1:
-            register_and_createAccount(Account *account, Customer *customer, count);
+            register_and_createAccount(Account *account, Customer *customer, &capacity, &count);
         case 2:
             create_customer();
         case 3:
             create_account();
 
     }
+
+    free(accounts);
+    free(customers);
     return 0;
 }
