@@ -5,7 +5,7 @@
 
 void create_customer(Customer **customers, int *capacity, int *count){
 
-    if(customer == NULL || *count == NULL){
+    if(customer == NULL || *capacity == NULL || *count == NULL){
         printf("Memory allocation failed");
         return;
     }

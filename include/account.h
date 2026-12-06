@@ -8,6 +8,6 @@ typedef struct{
     char account_type[20];
 } Account;
 
-int create_account(Account *accounts, int count);
+void create_account(Account **accounts, int *capacity, int *count);
 
 #endif //account

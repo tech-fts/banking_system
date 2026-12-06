@@ -6,6 +6,15 @@
 
 void register_and_createAccount(Account *account, Customer *customer, int *count){
 // can we check null for list pointer?
+    if(accounts == NULL || customers == NULL || count == NULL){
+        printf(Memory allocatiopn failed);
+        return;
+    }
+
+    create_customer(*customers, &capacity, &count);
+    create_account(*accounts, &capacity, &count);
+
+    printf("Finished reister and account.\n")
 }
 
 int main(){
