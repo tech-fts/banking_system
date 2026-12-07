@@ -3,6 +3,8 @@
 #include "./include/customer.h"
 #include "./include/account.h"
 #include "./lib/memory_utils.h"
+#include "account.c"
+#include "customer.c"
 
 void register_and_createAccount(Account *account, Customer *customer, int *count){
 // can we check null for list pointer?
@@ -38,7 +40,7 @@ int main(){
         case 2:
             create_customer();
         case 3:
-            create_account();
+            open_account_for_existingUser(Account *account, Customer *customer, &ac_count, &cu_count);
 
     }
 
