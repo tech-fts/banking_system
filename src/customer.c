@@ -1,11 +1,11 @@
 #include <stdio.h>
 #include <string.h>
-#include "./include/customer.h"
-#include "./lib/memory_utils.c"
+#include "customer.h"
+#include "../lib/memory_utils.h"
 
 void create_customer(Customer **customers, int *capacity, int *count){
 
-    if(customer == NULL || *capacity == NULL || *count == NULL){
+    if(customers == NULL || capacity == NULL || count == NULL){
         printf("Memory allocation failed");
         return;
     }
@@ -36,16 +36,16 @@ void create_customer(Customer **customers, int *capacity, int *count){
         }
 
         printf("Enter customer name");
-        scanf("%s", (*customer)[*count].name);
+        scanf("%s", (*customers)[*count].name);
 
-        printf("Enter customer name");
-        scanf("%s", (*customer)[*count].email);
+        printf("Enter customer email");
+        scanf("%s", (*customers)[*count].email);
 
-        printf("Enter customer name");
-        scanf("%s", (*customer)[*count].phone_number);
+        printf("Enter customer phone number");
+        scanf("%d", &(*customers)[*count].phone_number);
 
-        printf("Enter customer name");
-        scanf("%s", (*customer)[*count].address);
+        printf("Enter customer address");
+        scanf("%s", (*customers)[*count].address);
 
         (*count)++;
 

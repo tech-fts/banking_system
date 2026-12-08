@@ -1,22 +1,21 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "customer.h"
 #include "account.h"
-#include "../lib/memory_utils.c"
-#include "account.c"
-#include "customer.c"
+#include "../lib/memory_utils.h"
 
-void register_and_createAccount(Account *account, Customer *customer, int *count){
+void register_and_createAccount(Account **accounts, Customer **customers, int *capacity, int *count){
 // can we check null for list pointer?
-    if(accounts == NULL || customers == NULL || count == NULL){
-        printf(Memory allocatiopn failed);
+    if(accounts == NULL || customers == NULL || capacity == NULL || count == NULL){
+        printf("Memory allocation failed");
         return;
     }
 
-    create_customer(*customers, &capacity, &count);
-    create_account(*accounts, &capacity, &count);
+    create_customer(customers, capacity, count);
+    create_account(accounts, capacity, count);
 
-    printf("Finished reister and account.\n")
+    printf("Finished reister and account.\n");
 }
 
 int main(){
@@ -25,7 +24,7 @@ int main(){
     int initial_capacity = 5, count = 0;
 
     Account *accounts  = memory_allocate(initial_capacity, sizeof(Account));
-    Customer *customer = memory_allocate(initial_capacity, sizeof(Customer));
+    Customer *customers = memory_allocate(initial_capacity, sizeof(Customer));
 
     int mainOPT;
     printf("1. register and account create: \n");
@@ -36,11 +35,17 @@ int main(){
 
     switch(mainOPT){
         case 1:
-            register_and_createAccount(Account *account, Customer *customer, &capacity, &count);
+            register_and_createAccount(&accounts, &customers, &initial_capacity, &count);
+            break;
         case 2:
-            create_customer();
+            create_customer(&customers, &initial_capacity, &count);
+            break;
         case 3:
-            open_account_for_existingUser(Account *account, Customer *customer, &ac_count, &cu_count);
+            printf("Creating an account for an existing customer is not implemented yet.\n");
+            break;
+        default:
+            printf("Invalid option.\n");
+            break;
 
     }
 

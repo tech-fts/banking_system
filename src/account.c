@@ -1,9 +1,9 @@
 #include <stdio.h>
-#include "./include/account.h"
-#include "./lib/memory_utils.c"
+#include "account.h"
+#include "../lib/memory_utils.h"
 
 void create_account(Account **accounts, int *capacity, int *count){
-    if (account == NULL || *capacity == NULL || *count == NULL){
+    if (accounts == NULL || capacity == NULL || count == NULL){
         printf("Memory allocation failed");
         return;
     }
@@ -16,9 +16,9 @@ void create_account(Account **accounts, int *capacity, int *count){
             printf("1. Continue to extend memory\n");
             printf("2. Exit\n");
             printf("Choice: ");
-            scanf("%d", &extendOpt); 
+            scanf("%d", &extOpt);
 
-            switch (extendOpt) {
+            switch (extOpt) {
                 case 1:
                     *capacity *= 2; // Double the capacity
                     *accounts = memory_reallocate(*accounts, *capacity, sizeof(Account));
@@ -33,12 +33,12 @@ void create_account(Account **accounts, int *capacity, int *count){
         }
 
         printf("Enter amount to do deposit");
-        scanf("%f", (*accounts)[*count].amount);
+        scanf("%lf", &(*accounts)[*count].amount);
 
         printf("Enter account for customer:");
         scanf("%s", (*accounts)[*count].account_type);
 
-        (*count ++)
+        (*count)++;
     }
 }
 

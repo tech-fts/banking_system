@@ -6,12 +6,12 @@
 typedef struct{
     char customerID[30];
     char accountId[30];
-    float amount;
+    double amount;
     char account_type[20];
 } Account;
 
 void create_account(Account **accounts, int *capacity, int *count);
 Customer *find_customer_id(Customer *customers, int customerId, int *count);
-void open_account_for_existingUser(Account **accounts, Customer *customers, int *account_count, int *customer_count);
+void open_account_for_existingUser(Account **accounts, Customer **customers, int *account_count, int *customer_count);
 
 #endif //account
