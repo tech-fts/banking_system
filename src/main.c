@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <string.h>
-#include "./include/customer.h"
-#include "./include/account.h"
-#include "./lib/memory_utils.h"
+#include "customer.h"
+#include "account.h"
+#include "../lib/memory_utils.c"
 #include "account.c"
 #include "customer.c"
 
