@@ -32,10 +32,10 @@ void create_account(Account **accounts, int *capacity, int *count){
             }
         }
 
-        printf("Enter amount to do deposit");
+        printf("Enter amount to do deposit: ");
         scanf("%lf", &(*accounts)[*count].amount);
 
-        printf("Enter account for customer:");
+        printf("Enter account for customer: ");
         scanf("%s", (*accounts)[*count].account_type);
 
         (*count)++;

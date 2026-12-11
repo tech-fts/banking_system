@@ -1,8 +1,8 @@
 #ifndef FILE_H
 #define FILE_H
 
-#include "./include/customer.h"
-#include "./include/account.h"
+#include "customer.h"
+#include "account.h"
 
 //customer
 void save_customer(Customer *customers, int *count);

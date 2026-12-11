@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "account.h"
 #include "customer.h"
+#include "file.h"
 
 void save_customer(Customer *customers, int *count){
     if (customers == NULL || count == NULL){
@@ -8,7 +9,7 @@ void save_customer(Customer *customers, int *count){
         return;
     }
 
-    FILE *fptr = fopen("customer.csv", "a");
+    FILE *fptr = fopen("data/customers.csv", "a");
 
     if(fptr == NULL){
         printf("failed to open file");
@@ -30,7 +31,7 @@ void save_customer(Customer *customers, int *count){
                 customers[i].address);
     }
 
-    printf("customer data added");
+    printf("customer data added\n");
     fclose(fptr);
 }
 
@@ -40,7 +41,7 @@ void save_account(Account *accounts, int *count){
         return;
     }
 
-    FILE *fptr = fopen("account.csv", "a");
+    FILE *fptr = fopen("data/accounts.csv", "a");
 
     if(fptr == NULL){
         printf("file not opened");
@@ -61,6 +62,6 @@ void save_account(Account *accounts, int *count){
                 accounts[x].account_type);
     }
 
-    printf("account created finished");
+    printf("account created finished\n");
     fclose(fptr);
 }

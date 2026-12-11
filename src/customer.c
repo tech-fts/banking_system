@@ -3,11 +3,11 @@
 #include "customer.h"
 #include "../lib/memory_utils.h"
 
-void create_customer(Customer **customers, int *capacity, int *count){
+int create_customer(Customer **customers, int *capacity, int *count){
 
     if(customers == NULL || capacity == NULL || count == NULL){
         printf("Memory allocation failed");
-        return;
+        return 0;
     }
 
     int extendOpt;
@@ -19,7 +19,7 @@ void create_customer(Customer **customers, int *capacity, int *count){
             printf("1. Continue to extend memory\n");
             printf("2. Exit\n");
             printf("Choice: ");
-            scanf("%d", &extendOpt); 
+            scanf(" %d", &extendOpt); 
 
             switch (extendOpt) {
                 case 1:
@@ -28,25 +28,26 @@ void create_customer(Customer **customers, int *capacity, int *count){
                     printf("Memory extended to %d customers.\n", *capacity);
                     break; // Added 'break' so it doesn't fall through to case 2
                 case 2:
-                    return; // Returns to main() cleanly instead of killing the whole program
+                    return 0; // Returns to main() cleanly instead of killing the whole program
                 default:
                     printf("Invalid option. Exiting.\n");
-                    return;
+                    return 0;
             }
         }
 
-        printf("Enter customer name");
-        scanf("%s", (*customers)[*count].name);
+        printf("Enter customer name: ");
+        scanf(" %s", (*customers)[*count].name);
 
-        printf("Enter customer email");
+        printf("Enter customer email: ");
         scanf("%s", (*customers)[*count].email);
 
-        printf("Enter customer phone number");
+        printf("Enter customer phone number: ");
         scanf("%d", &(*customers)[*count].phone_number);
 
-        printf("Enter customer address");
+        printf("Enter customer address: ");
         scanf("%s", (*customers)[*count].address);
 
+        (*customers)[*count].ID[0] = '\0';
         (*count)++;
 
     }
