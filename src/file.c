@@ -65,3 +65,68 @@ void save_account(Account *accounts, int *count){
     printf("account created finished\n");
     fclose(fptr);
 }
+
+Customer* read_customer(Customer **customers, int *count){
+    if(customers == NULL || count == NULL){
+        printf("Memory allocation failed");
+        return NULL;
+    }
+
+    FILE *fptr = fopen("data/customers.csv", "r");
+
+    if(fptr == NULL){
+        printf("file not opened");
+        return NULL;
+    }
+
+    char line[800];
+    fgets(line, sizeof(line), fptr);
+
+    while(fgets(line, sizeof(line), fptr)){
+        Customer customer;
+        sscanf(line, "%[^,],%[^,],%[^,],%d,%[^\n]",
+               customer.ID,
+               customer.name,
+               customer.email,
+               &customer.phone_number,
+               customer.address);
+
+        (*customers)[*count] = customer;
+        (*count)++;
+    }
+
+    fclose(fptr);
+    return *customers;
+}
+
+Account* read_account(Account **accounts, int *count){
+    if(accounts == NULL || count == NULL){
+        printf("Memory allocation failed");
+        return NULL;
+    }
+
+    FILE *fptr = fopen("data/accounts.csv", "r");
+
+    if(fptr == NULL){
+        printf("file not opened");
+        return NULL;
+    }
+
+    char line[200];
+    fgets(line, sizeof(line), fptr);
+
+    while(fgets(line, sizeof(line), fptr)){
+        Account account;
+        sscanf(line, "%[^,],%[^,],%lf,%[^\n]",
+               account.customerID,
+               account.accountId,
+               &account.amount,
+               account.account_type);
+
+        (*accounts)[*count] = account;
+        (*count)++;
+    }
+
+    fclose(fptr);
+    return *accounts;
+}
