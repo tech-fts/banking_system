@@ -11,7 +11,7 @@ typedef struct{
 } Account;
 
 void create_account(Account **accounts, int *capacity, int *count);
-Customer *find_customer_id(Customer *customers, int customerId, int *count);
+Customer *find_customer_id(Customer *customers, char *customer_name, int *count);
 void open_account_for_existingUser(Account **accounts, Customer **customers, int *account_count, int *customer_count);
 
 #endif //account
